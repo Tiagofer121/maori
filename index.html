@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maorí — Comidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d0;
+    --ink: #1a1208;
+    --ink-light: #3d2e14;
+    --gold: #c9a84c;
+    --gold-light: #e8cc7a;
+    --brown: #6b4226;
+    --red-wine: #7a1f1f;
+    --shadow: rgba(26,18,8,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--ink);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE overlay ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ═══════════════════════════════
+     HERO SECTION
+  ═══════════════════════════════ */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(26,18,8,0.55) 0%, rgba(26,18,8,0.3) 40%, rgba(26,18,8,0.7) 100%),
+      url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--gold-light);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+    text-shadow: 0 4px 40px rgba(0,0,0,0.4);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--cream-dark);
+    letter-spacing: 0.1em;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+  .hero-divider span {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+  .hero-divider svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--gold);
+    opacity: 0.9;
+  }
+
+  .btn-menu {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    border: none;
+    padding: 1.1rem 3rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+    text-decoration: none;
+  }
+
+  .btn-menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .btn-menu:hover::before { transform: scaleX(1); }
+  .btn-menu span { position: relative; z-index: 1; }
+  .btn-menu:hover { color: var(--ink); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cream);
+    opacity: 0.6;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ═══════════════════════════════
+     REVIEWS SECTION
+  ═══════════════════════════════ */
+  #reviews {
+    background: var(--cream-dark);
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #reviews::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .ornament-line {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+  .ornament-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .review-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    position: relative;
+    box-shadow: 0 4px 30px var(--shadow);
+    border-top: 3px solid var(--gold);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px var(--shadow);
+  }
+
+  .review-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 0.5;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .review-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: 3px;
+  }
+
+  .review-author {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .review-date {
+    font-size: 0.8rem;
+    color: var(--brown);
+    opacity: 0.7;
+    margin-top: 0.2rem;
+  }
+
+  /* ═══════════════════════════════
+     MENU SECTION
+  ═══════════════════════════════ */
+  #menu {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Paper texture */
+  #menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,150,80,0.07) 28px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .menu-cover {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(122,31,31,0.1) 0%, transparent 60%);
+  }
+
+  .menu-cover-inner { position: relative; z-index: 1; }
+
+  .menu-logo-area {
+    margin-bottom: 2rem;
+  }
+
+  .menu-logo-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .menu-logo-ornament .line { width: 80px; height: 1px; background: var(--gold); opacity: 0.5; }
+
+  .menu-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .menu-brand-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.4em;
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .menu-info-bar {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+    opacity: 0.7;
+  }
+  .menu-info-bar span { display: flex; align-items: center; gap: 0.4rem; }
+
+  /* Category Tabs */
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    background: var(--ink);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .menu-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.55;
+    background: transparent;
+    border: none;
+    padding: 1.1rem 1.6rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .tab-btn.active {
+    opacity: 1;
+    border-bottom-color: var(--gold);
+    color: var(--gold-light);
+  }
+  .tab-btn:hover { opacity: 0.85; }
+
+  /* Menu Body */
+  .menu-body {
+    padding: 4rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .menu-category { display: none; }
+  .menu-category.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .category-desc {
+    text-align: center;
+    font-style: italic;
+    color: var(--brown);
+    font-size: 0.95rem;
+    margin-bottom: 3rem;
+    opacity: 0.8;
+  }
+
+  .category-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+  .category-divider span { width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+  .category-divider svg { width: 18px; height: 18px; fill: var(--gold); opacity: 0.7; }
+
+  .menu-items { display: flex; flex-direction: column; gap: 0; }
+
+  .menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px dashed rgba(107,66,38,0.2);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item:hover { background: rgba(201,168,76,0.05); }
+
+  .item-left { flex: 1; }
+
+  .item-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .item-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(107,66,38,0.3);
+    margin: 0 0.5rem;
+    margin-bottom: 4px;
+    min-width: 20px;
+  }
+
+  .item-price {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .item-desc {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    opacity: 0.7;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 90%;
+  }
+
+  .item-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    margin-left: 0.6rem;
+    vertical-align: middle;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .item-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--ink);
+    color: var(--gold);
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+    transition: all 0.25s;
+    flex-shrink: 0;
+    margin-top: 4px;
+    border-radius: 2px;
+  }
+  .item-add-btn:hover { background: var(--gold); color: var(--ink); transform: scale(1.08); }
+  .item-add-btn.added { background: var(--gold); color: var(--ink); }
+
+  /* ─── ORDER DRAWER ─── */
+  #order-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.2rem 1.5rem;
+    z-index: 1000;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+  }
+  #order-drawer.visible { transform: translateY(0); }
+
+  .drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+  }
+  .drawer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .drawer-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50%;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .drawer-toggle {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .drawer-toggle:hover { opacity: 1; }
+
+  #drawer-content { display: none; }
+  #drawer-content.open { display: block; }
+
+  .order-items-list { margin-bottom: 1.2rem; }
+
+  .order-item-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.9rem;
+  }
+
+  .order-item-row .name { flex: 1; font-style: italic; }
+  .order-item-row .qty-controls {
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .qty-btn {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.1);
+    border: none; color: var(--cream);
+    cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .qty-btn:hover { background: rgba(201,168,76,0.3); }
+  .qty-num { min-width: 20px; text-align: center; font-weight: 700; }
+  .order-item-row .item-total { color: var(--gold-light); font-weight: 700; min-width: 60px; text-align: right; font-family: 'Libre Baskerville', serif; font-size: 0.85rem; }
+
+  .order-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-top: 1px solid rgba(201,168,76,0.3);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .order-total-row strong { color: var(--gold-light); }
+
+  .name-input-area { margin-bottom: 1rem; }
+  .name-input-area label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .name-input-area input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--cream);
+    padding: 0.7rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .name-input-area input:focus { border-color: var(--gold); }
+  .name-input-area input::placeholder { opacity: 0.4; font-style: italic; }
+
+  .btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+  .btn-whatsapp:hover { background: #1ea855; transform: scale(1.01); }
+  .btn-whatsapp svg { width: 22px; fill: currentColor; }
+
+  /* floating cart trigger */
+  #cart-fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 58px;
+    height: 58px;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    z-index: 999;
+    transition: transform 0.2s, background 0.2s;
+  }
+  #cart-fab:hover { transform: scale(1.08); background: var(--gold-light); }
+  #cart-fab svg { width: 26px; fill: var(--ink); }
+  #cart-fab.show { display: flex; animation: popIn 0.3s ease; }
+  @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .fab-count {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 20px; height: 20px;
+    background: var(--red-wine);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Section divider */
+  .wave-divider {
+    height: 80px;
+    background: var(--ink);
+    clip-path: ellipse(55% 100% at 50% 0%);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-style: italic;
+    opacity: 0.5;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .footer-ig a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    transition: opacity 0.2s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .footer-ig a:hover { opacity: 0.7; }
+  .footer-copy {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    opacity: 0.3;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 600px) {
+    .menu-tabs { justify-content: flex-start; padding: 0 0.5rem; }
+    .tab-btn { padding: 1rem 1.1rem; font-size: 0.75rem; }
+    .menu-body { padding: 2.5rem 1.2rem; }
+    .reviews-grid { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Treinta y Tres, Uruguay ✦</p>
+    <h1 class="hero-title">Maorí</h1>
+    <p class="hero-subtitle">Sabores que te abrazan</p>
+    <div class="hero-divider">
+      <span></span>
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span></span>
+    </div>
+    <a href="#menu" class="btn-menu"><span>Ver la Carta</span></a>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+  </div>
+</section>
+
+<!-- ═══════ REVIEWS ═══════ -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Lo que dicen nuestros clientes</span>
+    <h2 class="section-title">Opiniones</h2>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <span class="review-quote">"</span>
+      <p class="review-text">El bauru que probé fue simplemente espectacular. Lleno de sabor, generoso y con una combinación de ingredientes perfecta. Ya soy cliente fijo.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">Valentina R.</div>
+      <div class="review-date">Hace 2 semanas</div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:0.15s">
+      <span class="review-quote">"</span>
+      <p class="review-text">Las hamburguesas son increíbles, jugosas y con papas que están perfectas. El ambiente es cálido y el servicio muy amable. Recomiendo al 100%.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">Mateo S.</div>
+      <div class="review-date">Hace 1 mes</div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:0.3s">
+      <span class="review-quote">"</span>
+      <p class="review-text">Pedí para llevar por WhatsApp y llegó todo perfecto y a tiempo. La pizza estaba crujiente y el relleno generoso. Un lugar de referencia en la ciudad.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">Lucía M.</div>
+      <div class="review-date">Hace 3 semanas</div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:0.45s">
+      <span class="review-quote">"</span>
+      <p class="review-text">Los lomitos son de otro nivel. Pan casero, carne tierna, y no escatiman en los toppings. La gaseosa helada es el cierre perfecto.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">Diego F.</div>
+      <div class="review-date">Hace 5 días</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MENU ═══════ -->
+<section id="menu">
+  <div class="menu-cover">
+    <div class="menu-cover-inner">
+      <div class="menu-logo-area">
+        <div class="menu-logo-ornament">
+          <div class="line"></div>
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="#c9a84c"><path d="M15 0l2.5 10L28 5l-7 8 10 3-10 3 7 8-10.5-5L15 30l-2.5-8L2 27l7-8L-1 16l10-3L2 5l10.5 5z"/></svg>
+          <div class="line"></div>
+        </div>
+        <div class="menu-brand">Maorí</div>
+        <span class="menu-brand-sub">— Nuestra Carta —</span>
+      </div>
+      <div class="menu-info-bar">
+        <span>📍 Treinta y Tres</span>
+        <span>🕐 Martes a Domingo</span>
+        <span>📲 Pedidos por WhatsApp</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="menu-tabs" id="menu-tabs">
+    <button class="tab-btn active" data-cat="hamburguesas">🍔 Hamburguesas</button>
+    <button class="tab-btn" data-cat="bauru">🥖 Bauru</button>
+    <button class="tab-btn" data-cat="lomitos">🥩 Lomitos</button>
+    <button class="tab-btn" data-cat="pizzas">🍕 Pizzas</button>
+    <button class="tab-btn" data-cat="bebidas">🥤 Bebidas</button>
+    <button class="tab-btn" data-cat="extras">✨ Extras</button>
+  </nav>
+
+  <div class="menu-body">
+
+    <!-- HAMBURGUESAS -->
+    <div class="menu-category active" id="cat-hamburguesas">
+      <h2 class="category-title">Hamburguesas</h2>
+      <p class="category-desc">Elaboradas con carne 100% artesanal y pan casero</p>
+      <div class="category-divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span></span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" data-name="Hamburguesa Clásica" data-price="350">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Hamburguesa Clásica</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$350</span>
+            </div>
+            <p class="item-desc">Carne artesanal, lechuga, tomate, cebolla y mostaza casera</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Hamburguesa Completa" data-price="420">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Hamburguesa Completa</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$420</span>
+            </div>
+            <p class="item-desc">Carne, jamón, queso, huevo frito, lechuga, tomate y salsa especial</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Doble Maorí" data-price="520">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Doble Maorí <span class="item-badge">⭐ Especial</span></span>
+              <span class="item-dots"></span>
+              <span class="item-price">$520</span>
+            </div>
+            <p class="item-desc">Doble medallón de carne, doble queso, bacon crocante y salsa secreta Maorí</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Hamburguesa de Pollo" data-price="390">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Hamburguesa de Pollo</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$390</span>
+            </div>
+            <p class="item-desc">Pechuga a la plancha o rebozada, lechuga, tomate y mayonesa de ajo</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Hamburguesa con Papas" data-price="470">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Con Papas Fritas</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$470</span>
+            </div>
+            <p class="item-desc">Cualquier hamburguesa + porción de papas fritas doradas</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAURU -->
+    <div class="menu-category" id="cat-bauru">
+      <h2 class="category-title">Bauru</h2>
+      <p class="category-desc">La clásica receta de siempre, bien hecha</p>
+      <div class="category-divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span></span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" data-name="Bauru Clásico" data-price="320">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Bauru Clásico</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$320</span>
+            </div>
+            <p class="item-desc">Jamón cocido, queso derretido, tomate y pepino en pan de miga</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Bauru Completo" data-price="380">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Bauru Completo</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$380</span>
+            </div>
+            <p class="item-desc">Jamón, queso, tomate, pepino, lechuga y huevo duro</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Bauru Especial Maorí" data-price="430">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Bauru Especial Maorí <span class="item-badge">⭐ Estrella</span></span>
+              <span class="item-dots"></span>
+              <span class="item-price">$430</span>
+            </div>
+            <p class="item-desc">Jamón, queso mozzarella, huevo, tomate, pepino y nuestra salsa rosa especial</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Bauru de Pollo" data-price="360">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Bauru de Pollo</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$360</span>
+            </div>
+            <p class="item-desc">Pollo desmenuzado, queso, tomate, pepino y mayonesa</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOMITOS -->
+    <div class="menu-category" id="cat-lomitos">
+      <h2 class="category-title">Lomitos</h2>
+      <p class="category-desc">Carne tierna, jugosa y bien condimentada</p>
+      <div class="category-divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span></span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" data-name="Lomito Simple" data-price="350">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Lomito Simple</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$350</span>
+            </div>
+            <p class="item-desc">Fina carne de cerdo a la plancha, lechuga, tomate y mayonesa</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Lomito Completo" data-price="430">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Lomito Completo</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$430</span>
+            </div>
+            <p class="item-desc">Lomito, jamón, queso, huevo, lechuga, tomate y salsa</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Lomito Maorí" data-price="490">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Lomito Maorí <span class="item-badge">🔥 Top</span></span>
+              <span class="item-dots"></span>
+              <span class="item-price">$490</span>
+            </div>
+            <p class="item-desc">Doble lomito, mozzarella fundida, cebolla caramelizada y chimichurri casero</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIZZAS -->
+    <div class="menu-category" id="cat-pizzas">
+      <h2 class="category-title">Pizzas</h2>
+      <p class="category-desc">Masa fina, hornadas al momento</p>
+      <div class="category-divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span></span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" data-name="Pizza Muzzarella" data-price="450">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Muzzarella</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$450</span>
+            </div>
+            <p class="item-desc">Salsa de tomate y mozzarella generosa. La clásica que nunca falla</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Pizza Jamón y Morrones" data-price="520">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Jamón y Morrones</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$520</span>
+            </div>
+            <p class="item-desc">Mozzarella, jamón cocido y morrones rojos asados</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Pizza Especial de la Casa" data-price="580">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Especial de la Casa <span class="item-badge">⭐ Estrella</span></span>
+              <span class="item-dots"></span>
+              <span class="item-price">$580</span>
+            </div>
+            <p class="item-desc">Jamón, salami, morrones, aceitunas, cebolla y doble mozzarella</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Pizza Fugazzeta" data-price="490">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Fugazzeta</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$490</span>
+            </div>
+            <p class="item-desc">Mozzarella abundante, cebolla blanca y orégano</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="menu-category" id="cat-bebidas">
+      <h2 class="category-title">Bebidas</h2>
+      <p class="category-desc">El complemento perfecto</p>
+      <div class="category-divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span></span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" data-name="Coca-Cola 354ml" data-price="120">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Coca-Cola 354ml</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$120</span>
+            </div>
+            <p class="item-desc">Original, bien fría</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Pepsi 354ml" data-price="110">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Pepsi 354ml</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$110</span>
+            </div>
+            <p class="item-desc">Clásica Pepsi bien fría</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Agua mineral" data-price="80">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Agua Mineral</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$80</span>
+            </div>
+            <p class="item-desc">500ml, con o sin gas</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Sprite 354ml" data-price="110">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Sprite 354ml</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$110</span>
+            </div>
+            <p class="item-desc">Refrescante limonada con gas</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Jugo de Naranja natural" data-price="150">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Jugo de Naranja Natural</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$150</span>
+            </div>
+            <p class="item-desc">Recién exprimido, sin azúcar agregada</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRAS -->
+    <div class="menu-category" id="cat-extras">
+      <h2 class="category-title">Extras & Acompañamientos</h2>
+      <p class="category-desc">Para completar tu pedido</p>
+      <div class="category-divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span></span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item" data-name="Papas Fritas" data-price="200">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Papas Fritas</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$200</span>
+            </div>
+            <p class="item-desc">Porción generosa, doradas y crocantes</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Papas con Cheddar" data-price="260">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Papas con Cheddar</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$260</span>
+            </div>
+            <p class="item-desc">Papas fritas bañadas en salsa cheddar cremosa</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Ensalada Verde" data-price="180">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Ensalada Verde</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$180</span>
+            </div>
+            <p class="item-desc">Lechuga, rúcula, tomate cherry y vinagreta de limón</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Porción de Queso extra" data-price="80">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Queso Extra</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$80</span>
+            </div>
+            <p class="item-desc">Feta adicional de queso mozzarella</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+        <div class="menu-item" data-name="Huevo frito extra" data-price="60">
+          <div class="item-left">
+            <div class="item-name-row">
+              <span class="item-name">Huevo Frito</span>
+              <span class="item-dots"></span>
+              <span class="item-price">$60</span>
+            </div>
+            <p class="item-desc">Para agregar a cualquier sándwich</p>
+          </div>
+          <button class="item-add-btn" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /menu-body -->
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Maorí</div>
+  <p class="footer-tagline">Comidas que te hacen volver</p>
+  <div class="footer-ig">
+    <a href="https://www.instagram.com/maori.comidas/" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      @maori.comidas
+    </a>
+  </div>
+  <p class="footer-copy">© 2025 Maorí Comidas · Treinta y Tres, Uruguay</p>
+</footer>
+
+<!-- ORDER DRAWER -->
+<div id="order-drawer">
+  <div class="drawer-top" onclick="toggleDrawer()">
+    <div class="drawer-title">
+      🛒 Tu pedido
+      <span class="drawer-count" id="drawer-count">0</span>
+    </div>
+    <button class="drawer-toggle" id="drawer-toggle-btn">▲</button>
+  </div>
+  <div id="drawer-content">
+    <div class="order-items-list" id="order-items-list"></div>
+    <div class="order-total-row">
+      <span>Total estimado</span>
+      <strong id="order-total">$0</strong>
+    </div>
+    <div class="name-input-area">
+      <label>Tu nombre para el pedido</label>
+      <input type="text" id="customer-name" placeholder="Ej: Valentina García" maxlength="50">
+    </div>
+    <button class="btn-whatsapp" onclick="sendToWhatsApp()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.956 0C5.354 0 0 5.354 0 11.956c0 2.102.545 4.075 1.502 5.789L0 24l6.44-1.468A11.898 11.898 0 0011.956 24C18.558 24 24 18.646 24 12.044 24 5.354 18.558 0 11.956 0zm0 21.818a9.823 9.823 0 01-5.01-1.371l-.36-.214-3.718.847.862-3.627-.235-.373A9.779 9.779 0 012.182 12.044c0-5.395 4.39-9.785 9.774-9.785 5.385 0 9.775 4.39 9.775 9.785 0 5.383-4.39 9.774-9.775 9.774z"/></svg>
+      Pedir por WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- FAB -->
+<button id="cart-fab" onclick="toggleDrawer()">
+  <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6l-3-4H6zm0 2h12l2 2.67V20H4V6.67L6 4zm6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+  <span class="fab-count" id="fab-count">0</span>
+</button>
+
+<script>
+// ─── STATE ───
+const cart = {}; // name -> { price, qty }
+
+// ─── TABS ───
+document.getElementById('menu-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cat-' + btn.dataset.cat).classList.add('active');
+});
+
+// ─── ADD TO CART ───
+document.querySelectorAll('.item-add-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const item = btn.closest('.menu-item');
+    const name = item.dataset.name;
+    const price = parseInt(item.dataset.price);
+    if (cart[name]) {
+      cart[name].qty++;
+    } else {
+      cart[name] = { price, qty: 1 };
+    }
+    btn.classList.add('added');
+    btn.textContent = '✓';
+    setTimeout(() => { btn.textContent = '+'; btn.classList.remove('added'); }, 800);
+    updateCart();
+    openDrawer();
+  });
+});
+
+function updateCart() {
+  const items = Object.entries(cart).filter(([, v]) => v.qty > 0);
+  const totalQty = items.reduce((s, [, v]) => s + v.qty, 0);
+  const totalPrice = items.reduce((s, [, v]) => s + v.price * v.qty, 0);
+
+  document.getElementById('drawer-count').textContent = totalQty;
+  document.getElementById('fab-count').textContent = totalQty;
+  document.getElementById('order-total').textContent = '$' + totalPrice;
+
+  const fab = document.getElementById('cart-fab');
+  if (totalQty > 0) {
+    fab.classList.add('show');
+    document.getElementById('order-drawer').classList.add('visible');
+  } else {
+    fab.classList.remove('show');
+    document.getElementById('order-drawer').classList.remove('visible');
+  }
+
+  const list = document.getElementById('order-items-list');
+  list.innerHTML = items.map(([name, { price, qty }]) => `
+    <div class="order-item-row">
+      <span class="name">${name}</span>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty('${name}', -1)">−</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="changeQty('${name}', 1)">+</button>
+      </div>
+      <span class="item-total">$${price * qty}</span>
+    </div>
+  `).join('');
+}
+
+function changeQty(name, delta) {
+  if (!cart[name]) return;
+  cart[name].qty += delta;
+  if (cart[name].qty <= 0) delete cart[name];
+  updateCart();
+}
+
+let drawerOpen = false;
+
+function openDrawer() {
+  if (!drawerOpen) {
+    drawerOpen = true;
+    document.getElementById('drawer-content').classList.add('open');
+    document.getElementById('drawer-toggle-btn').textContent = '▼';
+  }
+}
+
+function toggleDrawer() {
+  drawerOpen = !drawerOpen;
+  document.getElementById('drawer-content').classList.toggle('open', drawerOpen);
+  document.getElementById('drawer-toggle-btn').textContent = drawerOpen ? '▼' : '▲';
+  document.getElementById('order-drawer').classList.add('visible');
+}
+
+function sendToWhatsApp() {
+  const items = Object.entries(cart).filter(([, v]) => v.qty > 0);
+  if (items.length === 0) {
+    alert('¡Agregá al menos un producto antes de pedir!');
+    return;
+  }
+  const name = document.getElementById('customer-name').value.trim();
+  if (!name) {
+    document.getElementById('customer-name').focus();
+    document.getElementById('customer-name').style.borderColor = '#c9a84c';
+    alert('Por favor ingresá tu nombre para completar el pedido 😊');
+    return;
+  }
+  const totalPrice = items.reduce((s, [, v]) => s + v.price * v.qty, 0);
+  const lines = items.map(([n, { price, qty }]) => `• ${qty}x ${n} — $${price * qty}`).join('\n');
+  const msg = `¡Hola Maorí! 👋\n\nMi nombre es *${name}* y quiero hacer el siguiente pedido:\n\n${lines}\n\n💰 *Total estimado: $${totalPrice}*\n\n¿Podría confirmarme disponibilidad y horario? ¡Muchas gracias! 🙏`;
+  const phone = '59899000000'; // placeholder - reemplazar con número real
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── SMOOTH SCROLL ───
+document.querySelector('.btn-menu').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
